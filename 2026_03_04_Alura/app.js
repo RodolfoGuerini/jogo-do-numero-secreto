@@ -1,6 +1,6 @@
 let listaDeNumerosSorteados = [];
 let numeroLimite = 10;
-let numeroSecreto = gerarNumeroAleatorio();
+let numeroSecreto = gerarNumeroAleatorio2();
 
 
 function exibirTextoNaTela(tag, texto) {
@@ -36,7 +36,7 @@ function verificarChute() {
     }
 }
 
-function gerarNumeroAleatorio() {
+function gerarNumeroAleatorio2() {
     let numeroEscolhido = parseInt(Math.random() * numeroLimite + 1);
     let quantidadeDeElementosNaLista = listaDeNumerosSorteados.length;
 
@@ -44,7 +44,7 @@ function gerarNumeroAleatorio() {
         listaDeNumerosSorteados = [];
     }
     if (listaDeNumerosSorteados.includes(numeroEscolhido)) {
-        return gerarNumeroAleatorio();
+        return gerarNumeroAleatorio2();
     } else {
         listaDeNumerosSorteados.push(numeroEscolhido);
         console.log(listaDeNumerosSorteados)
@@ -58,7 +58,7 @@ function limparCampo() {
 }
 
 function reiniciarJogo() {
-    numeroSecreto = gerarNumeroAleatorio();
+    numeroSecreto = gerarNumeroAleatorio2();
     limparCampo();
     tentativas = 1;
     exibirMensagemInicial();
